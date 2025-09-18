@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="mr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ग्रामपंचायत सिद्धेश्वर - निंबोडी</title>
+  <style>
+    :root{--accent:#0b6;--bg:#f7f7f8;--card:#fff}
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,'Noto Sans Marathi',sans-serif;margin:0;background:var(--bg);color:#111}
+    header{background:linear-gradient(90deg,#0b6, #064);color:#fff;padding:18px 20px;display:flex;align-items:center;gap:16px}
+    header img{height:56px;width:56px;border-radius:8px;background:#fff}
+    nav{margin-left:auto}
+    nav a{color:#fff;margin-left:12px;text-decoration:none;font-weight:600}
+    .wrap{max-width:1000px;margin:22px auto;padding:0 16px}
+    .card{background:var(--card);border-radius:12px;padding:16px;box-shadow:0 6px 20px rgba(0,0,0,0.06);margin-bottom:16px}
+    h1,h2{margin:6px 0}
+    .grid{display:grid;grid-template-columns:1fr 320px;gap:16px}
+    .list img{height:80px;width:80px;object-fit:cover;border-radius:8px}
+    .member{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+    footer{padding:16px;text-align:center;color:#666}
+    .btn{display:inline-block;padding:8px 12px;border-radius:8px;text-decoration:none;background:var(--accent);color:#003;width:auto}
+    .small{font-size:0.9rem;color:#444}
+    label{display:block;margin-top:8px}
+    input,textarea,select{width:100%;padding:8px;margin-top:6px;border-radius:6px;border:1px solid #ddd}
+    .notice{border-left:4px solid #0b6;padding:8px;margin-bottom:8px}
+    .qr-row{display:flex;gap:12px}
+    .qr-row img{width:140px;height:140px;object-fit:contain;background:#fff;padding:8px;border-radius:8px}
+    .admin{background:#fff3; padding:10px;border-radius:8px}
+    @media(max-width:880px){.grid{grid-template-columns:1fr}header{flex-wrap:wrap}nav{margin-left:0}}
+  </style>
+</head>
+<body>
+  <header>
+    <img src="assets/logo.png" alt="लोगो" id="logoImg">
+    <div>
+      <div style="font-weight:800;font-size:1.25rem">ग्रामपंचायत सिद्धेश्वर - निंबोडी</div>
+      <div class="small">ता. बारामती, जि. पुणे</div>
+    </div>
+    <nav>
+      <a href="#about">गाव माहिती</a>
+      <a href="#services">ऑनलाइन सेवा</a>
+      <a href="#members">सदस्य/कर्मचारी</a>
+      <a href="#notices">सूचना</a>
+      <a href="#contact">संपर्क</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section id="about" class="card">
+      <h1>गावाची माहिती</h1>
+      <p id="villageDesc">निंबोडी गाव — येथे गावाची संक्षेप माहिती आणखी इथे भरावी. भौगोलिक माहिती, लोकसंख्या, मुख्य पेशा इत्यादी.</p>
+
+      <h2>शासकीय इमारती</h2>
+      <div id="buildingsList" class="list"></div>
+
+      <h2>ग्रामदेवता</h2>
+      <div id="gramdevata">श्री सिद्धेश्वर देव स्थान — पूजा, उत्सव आणि वेळ.</div>
+    </section>
+
+    <div class="grid">
+      <div>
+        <section id="members" class="card">
+          <h2>ग्रामपंचायत सदस्य व कर्मचारी</h2>
+          <div id="membersList"></div>
+          <h3>कर्मचारी</h3>
+          <div id="staffList"></div>
+        </section>
+
+        <section id="notices" class="card">
+          <h2>नवीन योजना व सूचना</h2>
+          <div id="noticesList"></div>
+          <hr>
+          <h3>नवीन सूचना जोडा (Admin)</h3>
+          <div class="admin">
+            <input id="adminPass" placeholder="Admin Access ID दहा (डिफॉल्ट: nimbo123)" />
+            <input id="noticeTitle" placeholder="शीर्षक" />
+            <textarea id="noticeText" placeholder="संपुर्ण सूचना लिहा..."></textarea>
+            <button class="btn" onclick="saveNotice()">जोडा</button>
+          </div>
+        </section>
+
+        <section id="services" class="card">
+          <h2>ऑनलाइन सेवा</h2>
+          <p>जन्म / मृत्यू नोंदणी फॉर्म (ऑनलाइन) — भरल्यानंतर ग्रामपंचायतच्या WhatsApp वर संदेश पाठवता येईल.</p>
+
+          <h3>जन्म नोंदणी</h3>
+          <form id="birthForm" onsubmit="sendToWhatsapp(event,'birth')">
+            <label>नाव</label><input name="name" required>
+            <label>लिंग</label><select name="gender"><option>पुरुष</option><option>स्त्री</option><option>इतर</option></select>
+            <label>जन्म तारीख</label><input name="dob" type="date" required>
+            <label>ठिकाण</label><input name="place">
+            <button class="btn" type="submit">WhatsApp वर पाठवा</button>
+            <a class="btn" href="assets/birth_form.pdf" download style="margin-left:8px">PDF डाउनलोड</a>
+          </form>
+
+          <h3>मृत्यू नोंदणी</h3>
+          <form id="deathForm" onsubmit="sendToWhatsapp(event,'death')">
+            <label>नाव</label><input name="name" required>
+            <label>तारीख</label><input name="dod" type="date" required>
+            <label>ठिकाण</label><input name="place">
+            <button class="btn" type="submit">WhatsApp वर पाठवा</button>
+            <a class="btn" href="assets/death_form.pdf" download style="margin-left:8px">PDF डाउनलोड</a>
+          </form>
+
+          <h3>घरपट्टी व पाणीपट्टी भरण्यासाठी QR कोड</h3>
+          <p class="small">खालील QR कोड वास्तविक पेमेंट URL ने बदलून वापरा. तुम्हाला पेमेंट गेटवे/बँक/UPI लिंक तयार करावी लागेल आणि त्या URL ने QR बदला.</p>
+          <div class="qr-row">
+            <div>
+              <div class="small">घरपट्टी (House Tax)</div>
+              <img id="qrHouse" src="assets/qr_house.png" alt="QR House">
+              <div><button class="btn" onclick="downloadImage('assets/qr_house.png')">डाउनलोड QR</button></div>
+            </div>
+            <div>
+              <div class="small">पाणीपट्टी (Water Tax)</div>
+              <img id="qrWater" src="assets/qr_water.png" alt="QR Water">
+              <div><button class="btn" onclick="downloadImage('assets/qr_water.png')">डाउनलोड QR</button></div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <aside class="card">
+        <h3>संपर्क</h3>
+        <div id="contactInfo">
+          <div>ग्रामपंचायत ऑफिस: निंबोडी</div>
+          <div>WhatsApp: <a id="whatsappLink" href="https://wa.me/91XXXXXXXXXX">+91XXXXXXXXXX</a></div>
+          <div>Email: gp.nimbodi@example.com</div>
+        </div>
+
+        <h3>दस्तऐवज & मीडिया</h3>
+        <div><a href="#" onclick="openMedia()">सर्व फोटो / व्हिडिओ / PDF पहा</a></div>
+
+        <h3>Admin Access</h3>
+        <div>Access ID: <code id="adminId">nimbo123</code></div>
+        <div class="small">या Access ID ने साइटवरील सूचना, सदस्य, इमेजेस व योजना बदलता येतील.</div>
+      </aside>
+    </div>
+
+    <section id="contact" class="card">
+      <h2>संपर्क पेज</h2>
+      <p>तुम्ही संपर्क करता येईल:</p>
+      <form onsubmit="submitContact(event)">
+        <label>तुमचं नाव</label><input name="name">
+        <label>पत्ता</label><input name="address">
+        <label>संदेश</label><textarea name="message"></textarea>
+        <button class="btn">पाठवा</button>
+      </form>
+    </section>
+
+  </main>
+
+  <footer>
+    © GramPanchayat निंबोडी — तयार केलेले वेब टेम्पलेट. प्रत्यक्ष साइट लाँच करण्यासाठी या फाइल्सची होस्टिंग आवश्यक आहे.
+  </footer>
+
+  <script>
+    // ---------- Simple localStorage-backed data model (offline CMS) ----------
+    const STORAGE_KEY = 'gp_nimbodi_data_v1';
+    const defaultData = {
+      villageDesc:'निंबोडी गाव — येथे गावाची माहिती भरा.',
+      buildings:[{name:'ग्रामपंचायत कार्यालय',img:'assets/building1.jpg'},{name:'शाळा',img:'assets/school.jpg'}],
+      members:[{name:'पंतप्रधान',role:'सभापती',photo:'assets/member1.jpg'},{name:'उपसभापती',role:'उपसभापती',photo:'assets/member2.jpg'}],
+      staff:[{name:'संगणक परिचालक',role:'कर्मचारी',photo:'assets/staff1.jpg'}],
+      notices:[]
+    };
+    function loadData(){
+      let d = localStorage.getItem(STORAGE_KEY);
+      if(!d){localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultData));return defaultData}
+      return JSON.parse(d);
+    }
+    function saveData(data){localStorage.setItem(STORAGE_KEY, JSON.stringify(data));renderAll()}
+
+    function renderAll(){
+      const data = loadData();
+      document.getElementById('villageDesc').innerText = data.villageDesc;
+      const bl = document.getElementById('buildingsList'); bl.innerHTML='';
+      data.buildings.forEach(b=>{let div=document.createElement('div');div.className='member';div.innerHTML=`<img src="${b.img}" onerror="this.src='assets/placeholder.png'"><div><strong>${b.name}</strong></div>`;bl.appendChild(div)});
+      const ml = document.getElementById('membersList'); ml.innerHTML=''; data.members.forEach(m=>{let d=document.createElement('div');d.className='member';d.innerHTML=`<img src="${m.photo}" onerror="this.src='assets/placeholder.png'"><div><strong>${m.name}</strong><div class='small'>${m.role}</div></div>`;ml.appendChild(d)});
+      const sl = document.getElementById('staffList'); sl.innerHTML=''; data.staff.forEach(s=>{let d=document.createElement('div');d.className='member';d.innerHTML=`<img src="${s.photo}" onerror="this.src='assets/placeholder.png'"><div><strong>${s.name}</strong><div class='small'>${s.role}</div></div>`;sl.appendChild(d)});
+      const nl = document.getElementById('noticesList'); nl.innerHTML=''; data.notices.slice().reverse().forEach(n=>{let el=document.createElement('div');el.className='notice';el.innerHTML=`<strong>${n.title}</strong><div class='small'>${n.date}</div><p>${n.text}</p>`;nl.appendChild(el)});
+    }
+
+    function saveNotice(){
+      const pass = document.getElementById('adminPass').value;
+      if(pass !== document.getElementById('adminId').innerText){alert('योग्य Access ID द्या');return}
+      const title = document.getElementById('noticeTitle').value; const text = document.getElementById('noticeText').value;
+      if(!title || !text){alert('Title व Text भरा');return}
+      const data = loadData(); data.notices.push({title,text,date:new Date().toLocaleString('mr-IN')}); saveData(data);
+      document.getElementById('noticeTitle').value='';document.getElementById('noticeText').value='';
+    }
+
+    function sendToWhatsapp(e, type){
+      e.preventDefault();
+      const form = e.target;
+      const fd = new FormData(form); let msg = `*${type==='birth'?'जन्म नोंदणी':'मृत्यू नोंदणी'}*\\n`;
+      for(const [k,v] of fd.entries()) msg += `${k}: ${v}\\n`;
+      const phone = '91XXXXXXXXXX'; // <- बदल करा
+      const url = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+      window.open(url,'_blank');
+    }
+
+    function submitContact(e){e.preventDefault();alert('तुमचा संदेश ग्रामपंचायत WhatsApp वर पाठवा किंवा ऑफिस मध्ये दया.');}
+    function openMedia(){window.location.href='assets/';}
+    function downloadImage(path){ const a=document.createElement('a'); a.href=path; a.download=''; document.body.appendChild(a); a.click(); a.remove(); }
+
+    // init
+    document.getElementById('whatsappLink').href = 'https://wa.me/91XXXXXXXXXX';
+    renderAll();
+
+    // Provide Access ID creation example (one-time)
+    (function(){ if(!localStorage.getItem('gp_nimbodi_admin')) localStorage.setItem('gp_nimbodi_admin','nimbo123'); document.getElementById('adminId').innerText = localStorage.getItem('gp_nimbodi_admin'); })();
+  </script>
+</body>
+</html>
